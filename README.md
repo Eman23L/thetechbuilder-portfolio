@@ -89,3 +89,9 @@ CNAME        www    cname.vercel-dns.com
 ```
 
 DNS changes can take time to propagate. Keep the domain registrar records aligned with the exact values Vercel shows for the project.
+
+## Updating the CV
+
+The downloadable CV (`public/cv/Emmanuel_Bamgbala_CV.pdf`) is generated from `cv/cv.html`.
+Edit the HTML, then run `node scripts/build-cv.mjs` (needs Playwright with Chromium),
+or open `cv/cv.html` in Chrome and use Print → Save as PDF (A4, background graphics on).

@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
 import { useState } from "react";
+import NetworkCanvas from "@/components/NetworkCanvas";
 import SectionReveal from "@/components/SectionReveal";
 import { portfolio } from "@/data/portfolio";
 
@@ -19,73 +20,64 @@ export default function Contact() {
   };
 
   const links = [
-    { label: "GitHub", href: `${portfolio.github}?tab=repositories` },
-    { label: "LinkedIn", href: portfolio.linkedin },
+    { label: "GitHub", href: `${portfolio.github}?tab=repositories`, icon: ArrowUpRight },
+    { label: "LinkedIn", href: portfolio.linkedin, icon: ArrowUpRight },
+    { label: "Download CV", href: portfolio.cvPath, icon: Download },
   ];
 
   return (
-    <SectionReveal id="contact" className="px-3 py-12 sm:px-5">
-      <div className="relative isolate mx-auto max-w-[1280px] overflow-hidden rounded-[36px] bg-invert-bg px-6 py-16 text-invert-ink sm:px-12 sm:py-24 lg:px-16">
-        <div className="absolute -bottom-36 -right-36 -z-10 size-[300px] sm:-bottom-40 sm:-right-40 sm:size-[520px] rounded-full bg-accent opacity-90 blur-[2px]" />
-        <div className="dots absolute -bottom-36 -right-36 -z-10 size-[300px] sm:-bottom-40 sm:-right-40 sm:size-[520px] rounded-full text-invert-bg opacity-20" />
+    <SectionReveal id="contact" className="section-shell py-16">
+      <div className="relative isolate overflow-hidden rounded-3xl border border-line bg-surface px-6 py-16 sm:px-12 sm:py-20 lg:px-16">
+        <span className="spin-ring" aria-hidden="true" />
+        <NetworkCanvas className="absolute inset-0 -z-10 size-full opacity-40" />
+        <div className="pointer-events-none absolute -bottom-40 -right-20 -z-10 size-[420px] rounded-full bg-accent/15 blur-[100px]" />
+        <div className="pointer-events-none absolute -left-20 -top-40 -z-10 size-[420px] rounded-full bg-accent-2/20 blur-[100px]" />
 
-        <p className="flex items-center gap-3 font-mono text-xs opacity-70">
-          <span className="text-accent">(06)</span> Contact
+        <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-muted">
+          <span className="text-accent">06</span>
+          <span className="h-px w-10 bg-gradient-to-r from-accent to-transparent" />
+          Contact
         </p>
-        <h2 className="mt-6 max-w-4xl font-display text-[length:clamp(3rem,8vw,7rem)] font-bold leading-[0.9]">
-          Let&apos;s build something <span className="font-serif font-normal italic text-accent">useful.</span>
+        <h2 className="mt-6 max-w-3xl font-display text-[length:clamp(2.5rem,6.5vw,5rem)] font-bold leading-[1] text-ink">
+          Let&apos;s build something <span className="text-gradient">useful.</span>
         </h2>
-        <p className="mt-8 max-w-xl text-lg leading-relaxed opacity-75">
-          Got a manual process, a messy dataset, or a product idea? I&apos;d love to hear about it. I usually reply within a day.
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          Got a manual process, a messy dataset or a product idea? Tell me about it and I&apos;ll come back with how
+          I&apos;d build it.
         </p>
 
-        <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={`mailto:${portfolio.email}`}
-            className="group inline-flex h-16 items-center justify-between gap-4 rounded-full bg-accent pl-7 pr-2 text-lg font-semibold text-on-accent transition active:scale-[0.98]"
+            className="group inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-accent px-7 text-base font-semibold text-on-accent shadow-[0_0_40px_-10px_rgba(196,255,58,0.9)] transition hover:brightness-110 active:scale-[0.98]"
           >
-            Email me
-            <span className="grid size-12 place-items-center rounded-full bg-on-accent text-accent transition-transform duration-300 group-hover:rotate-45">
-              <ArrowUpRight className="size-5" />
-            </span>
+            Start a conversation
+            <ArrowUpRight className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
           <button
             type="button"
             onClick={copyEmail}
-            className="inline-flex h-16 items-center justify-center gap-2 rounded-full border border-current/25 px-6 font-mono text-sm transition hover:border-current"
+            className="inline-flex h-14 items-center justify-center gap-2 rounded-xl border border-line-strong bg-bg/50 px-6 font-mono text-sm text-ink backdrop-blur transition hover:border-accent/60"
             aria-live="polite"
           >
-            {copied ? <Check className="size-4 text-accent" /> : <Copy className="size-4" />}
+            {copied ? <Check className="size-4 text-accent" /> : <Copy className="size-4 text-muted" />}
             {copied ? "Copied to clipboard" : portfolio.email}
           </button>
         </div>
 
-        <div className="mt-16 flex flex-wrap gap-x-8 gap-y-4 border-t border-current/15 pt-8">
+        <div className="mt-14 flex flex-wrap gap-3 border-t border-line pt-8">
           {links.map((link) => (
             <a
               key={link.label}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 font-display text-2xl font-semibold"
+              className="group inline-flex items-center gap-2 rounded-lg border border-line bg-bg/40 px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-accent/60 hover:text-accent"
             >
-              <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_2px]">
-                {link.label}
-              </span>
-              <ArrowUpRight className="size-5 opacity-60 transition group-hover:opacity-100" />
+              {link.label}
+              <link.icon className="size-4 text-muted transition group-hover:text-accent" />
             </a>
           ))}
-          <a
-            href={portfolio.cvPath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 font-display text-2xl font-semibold"
-          >
-            <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_2px]">
-              Download CV
-            </span>
-            <Download className="size-5 opacity-60 transition group-hover:opacity-100" />
-          </a>
         </div>
       </div>
     </SectionReveal>

@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Code2, Plus } from "lucide-react";
 import { useState } from "react";
+import Spotlight from "@/components/Spotlight";
 import { cn } from "@/lib/utils";
 
 type Project = {
@@ -13,16 +14,11 @@ type Project = {
   stack: readonly string[];
   github?: string;
   live?: string;
+  links?: readonly { label: string; href: string }[];
 };
 
-const tones = [
-  { bg: "bg-accent", fg: "text-[#16150f]", pattern: "dots" },
-  { bg: "bg-[#1f1d18] dark:bg-[#2a2720]", fg: "text-[#f1ece1]", pattern: "hatch" },
-  { bg: "bg-[#cfdcc0]", fg: "text-[#16150f]", pattern: "hatch" },
-  { bg: "bg-[#c6d2e8]", fg: "text-[#16150f]", pattern: "dots" },
-  { bg: "bg-[#e8dfcc]", fg: "text-[#16150f]", pattern: "hatch" },
-  { bg: "bg-[#ebc9b8]", fg: "text-[#16150f]", pattern: "dots" },
-] as const;
+// Glow colours cycled across cards
+const glows = ["#c4ff3a", "#4c8dff", "#9b6bff", "#2ee6c5", "#ff7a45", "#ff5fa2"];
 
 const isLink = (value?: string): value is string =>
   Boolean(value && (value.startsWith("http://") || value.startsWith("https://")));
@@ -37,59 +33,72 @@ export default function ProjectCard({
   featured?: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const tone = tones[index % tones.length];
+  const glow = glows[index % glows.length];
   const [name, subtitle] = project.title.split(" - ");
   const number = String(index + 1).padStart(2, "0");
+  const liveLinks = project.links ?? (isLink(project.live) ? [{ label: "Visit site", href: project.live }] : []);
+  const isLive = liveLinks.length > 0;
 
   return (
-    <article
+    <Spotlight
+      as="article"
       className={cn(
-        "group flex flex-col overflow-hidden rounded-[28px] border border-line bg-surface transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]",
-        featured && "md:col-span-2 lg:grid lg:grid-cols-[1.15fr_1fr]",
+        "group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface",
+        featured && "md:col-span-2 lg:grid lg:grid-cols-[1.1fr_1fr]",
       )}
     >
-      {/* Artwork */}
+      {featured ? <span className="spin-ring" aria-hidden="true" /> : null}
+      {/* Artwork panel */}
       <div
         className={cn(
-          "relative isolate flex min-h-[220px] flex-col justify-between overflow-hidden p-6 sm:p-7",
-          tone.bg,
-          tone.fg,
-          featured && "lg:min-h-[420px]",
+          "relative isolate flex min-h-[210px] flex-col justify-between overflow-hidden border-b border-line p-6 sm:p-7",
+          featured && "lg:min-h-[400px] lg:border-b-0 lg:border-r",
         )}
       >
+        <div className="tech-grid absolute inset-0 -z-10 opacity-60" />
         <div
-          className={cn(
-            "absolute -right-10 -top-10 -z-10 size-64 rounded-full opacity-25 transition-transform duration-700 group-hover:scale-110",
-            tone.pattern,
-          )}
+          className="absolute -right-16 -top-16 -z-10 size-72 rounded-full opacity-30 blur-3xl transition-all duration-700 group-hover:scale-125 group-hover:opacity-50"
+          style={{ background: glow }}
         />
-        <div className="flex items-start justify-between gap-3 font-mono text-xs">
-          <span className="rounded-full border border-current/30 px-2.5 py-1">{project.category}</span>
-          <span className="flex items-center gap-2">
-            {project.live ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-current/10 px-2.5 py-1">
-                <span className="size-1.5 rounded-full bg-emerald-600" /> Live
+        <div
+          className="absolute -bottom-24 left-10 -z-10 size-56 rounded-full opacity-15 blur-3xl"
+          style={{ background: glows[(index + 2) % glows.length] }}
+        />
+
+        <div className="flex items-start justify-between gap-3 font-mono text-[11px]">
+          <span className="rounded-md border border-line-strong bg-bg/50 px-2 py-1 uppercase tracking-wider text-ink/80 backdrop-blur">
+            {project.category}
+          </span>
+          <span className="flex items-center gap-3">
+            {isLive ? (
+              <span className="inline-flex items-center gap-1.5 text-accent">
+                <span className="relative flex size-1.5">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
+                </span>
+                LIVE
               </span>
             ) : null}
-            <span className="opacity-70">/{number}</span>
+            <span className="text-muted">#{number}</span>
           </span>
         </div>
-        <h3
-          className={cn(
-            "mt-12 font-display font-bold leading-[0.95] transition-transform duration-500 group-hover:-translate-y-1",
-            featured ? "text-5xl sm:text-6xl lg:text-7xl" : "text-4xl sm:text-[2.6rem]",
-          )}
-        >
-          {name}
-        </h3>
+
+        <div className="mt-12">
+          {subtitle ? <p className="mb-2 font-mono text-xs text-muted">{subtitle}</p> : null}
+          <h3
+            className={cn(
+              "font-display font-bold leading-[1.02] text-ink transition-transform duration-500 group-hover:translate-x-1",
+              featured ? "text-4xl sm:text-5xl lg:text-6xl" : "text-3xl sm:text-[2.1rem]",
+            )}
+          >
+            {name}
+          </h3>
+        </div>
       </div>
 
       {/* Body */}
       <div className={cn("flex flex-1 flex-col p-6 sm:p-7", featured && "lg:p-10")}>
-        {subtitle ? <p className="font-mono text-xs uppercase text-muted">{subtitle}</p> : null}
-        <p className={cn("text-lg leading-snug text-ink", subtitle && "mt-3", featured && "lg:text-2xl")}>
-          {project.summary}
-        </p>
+        <p className={cn("text-[16.5px] leading-relaxed text-ink/90", featured && "lg:text-xl")}>{project.summary}</p>
 
         <AnimatePresence initial={false}>
           {open ? (
@@ -107,7 +116,7 @@ export default function ProjectCard({
 
         <ul className="mt-5 flex flex-wrap gap-1.5">
           {project.stack.map((item) => (
-            <li key={item} className="rounded-full bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-muted">
+            <li key={item} className="rounded-md border border-line bg-surface-2 px-2 py-1 font-mono text-[11px] text-muted">
               {item}
             </li>
           ))}
@@ -118,33 +127,34 @@ export default function ProjectCard({
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-semibold text-ink transition hover:border-ink"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-line-strong px-3.5 text-sm font-semibold text-ink transition hover:border-accent/60 hover:text-accent"
           >
             <Plus className={cn("size-4 transition-transform duration-300", open && "rotate-45")} />
             {open ? "Less" : "Details"}
           </button>
-          {isLink(project.live) ? (
+          {liveLinks.map((link) => (
             <a
-              href={project.live}
+              key={link.href}
+              href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-semibold text-bg transition hover:bg-accent hover:text-on-accent"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-accent px-3.5 text-sm font-semibold text-on-accent transition hover:brightness-110"
             >
-              Visit site <ArrowUpRight className="size-4" />
+              {link.label} <ArrowUpRight className="size-4" />
             </a>
-          ) : null}
+          ))}
           {isLink(project.github) ? (
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted transition hover:text-ink"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-muted transition hover:text-ink"
             >
               <Code2 className="size-4" /> Source
             </a>
           ) : null}
         </div>
       </div>
-    </article>
+    </Spotlight>
   );
 }

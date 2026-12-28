@@ -1,33 +1,46 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Instrument_Sans, JetBrains_Mono, Sora } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Sora({
+  variable: "--font-display-face",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Instrument_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
+  axes: ["wdth"],
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  variable: "--font-mono-face",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://thetechbuilder.co.uk"),
   title: {
-    default: "The Tech Builder | Emmanuel Bamgbala",
+    default: "The Tech Builder | Emmanuel Bamgbala, Software Engineer",
     template: "%s | The Tech Builder",
   },
   description:
-    "Premium software engineering portfolio for Emmanuel Bamgbala, The Tech Builder.",
+    "Emmanuel Bamgbala, The Tech Builder: software engineer building web platforms, AI agents, automation tools, dashboards and mobile apps.",
   openGraph: {
     title: "The Tech Builder | Emmanuel Bamgbala",
     description:
-      "Modern digital systems, automation tools, dashboards, and scalable web platforms.",
+      "Web platforms, AI agents, automation tools, dashboards and mobile apps, built and shipped.",
     url: "https://thetechbuilder.co.uk",
     siteName: "The Tech Builder",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#05070a",
 };
 
 export default function RootLayout({
@@ -38,10 +51,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
+      className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="grain min-h-full flex flex-col">{children}</body>
     </html>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { navItems, portfolio } from "@/data/portfolio";
 
 type MobileMenuProps = {
@@ -12,52 +12,64 @@ type MobileMenuProps = {
 
 export default function MobileMenu({ open, onClose }: MobileMenuProps) {
   useEffect(() => {
-    if (!open) {
-      return;
-    }
-
+    if (!open) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, onClose]);
 
   return (
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="pointer-events-auto fixed inset-0 z-[99999] min-h-screen overflow-y-auto bg-white px-6 pb-8 pt-28 dark:bg-slate-950 md:hidden"
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -16 }}
-          transition={{ duration: 0.22, ease: "easeOut" }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-bg/95 px-5 pb-8 pt-5 backdrop-blur-2xl md:hidden"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
         >
-          <div className="absolute inset-x-6 top-5 z-[100001] flex items-center justify-between">
-            <span className="text-sm font-semibold tracking-[0.24em] text-cyan-700 dark:text-cyan-300">
-              {portfolio.brand}
-            </span>
+          <div className="tech-grid pointer-events-none absolute inset-0 -z-10" />
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-sm text-accent">tb_ / menu</span>
             <button
+              type="button"
               aria-label="Close menu"
-              className="z-[100001] grid size-11 place-items-center rounded-full border border-slate-900/10 text-slate-800 dark:border-white/10 dark:text-slate-100"
+              className="grid size-10 place-items-center rounded-xl border border-line-strong text-ink"
               onClick={onClose}
             >
-              <X className="size-5" />
+              <X className="size-[18px]" />
             </button>
           </div>
-          <nav className="relative z-[100000] flex flex-col gap-4">
-            {navItems.map((item) => (
-              <a
+          <nav className="mt-12 flex flex-col" aria-label="Mobile">
+            {navItems.map((item, index) => (
+              <motion.a
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
-                className="w-full rounded-lg border border-slate-900/10 bg-white px-4 py-4 text-lg font-medium text-slate-900 active:scale-[0.99] dark:border-white/10 dark:bg-slate-950 dark:text-slate-100"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.05 + index * 0.05 }}
+                className="flex items-baseline gap-4 border-b border-line py-4 font-display text-4xl font-semibold text-ink"
               >
+                <span className="font-mono text-xs font-normal text-accent">0{index + 1}</span>
                 {item.label}
-              </a>
+              </motion.a>
             ))}
           </nav>
+          <a
+            href={`mailto:${portfolio.email}`}
+            className="mt-auto inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-accent text-lg font-semibold text-on-accent"
+          >
+            Hire me <ArrowUpRight className="size-5" />
+          </a>
         </motion.div>
       ) : null}
     </AnimatePresence>

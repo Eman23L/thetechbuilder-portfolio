@@ -1,29 +1,65 @@
-"use client";
-
-import { motion } from "framer-motion";
+import SectionHeading from "@/components/SectionHeading";
 import SectionReveal from "@/components/SectionReveal";
+import Spotlight from "@/components/Spotlight";
 import { portfolio } from "@/data/portfolio";
 
 export default function Skills() {
+  const half = Math.ceil(portfolio.skills.length / 2);
+  const rows = [portfolio.skills.slice(0, half), portfolio.skills.slice(half)];
+
   return (
-    <SectionReveal id="skills" className="section-shell py-20">
-      <div className="mb-8 max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.28em] text-cyan-700 dark:text-cyan-300">Skills</p>
-        <h2 className="mt-4 text-3xl font-semibold text-slate-950 dark:text-white sm:text-4xl">Tools used to build durable systems.</h2>
+    <SectionReveal id="skills" className="py-16 sm:py-20">
+      <div className="section-shell">
+        <SectionHeading
+          index="04"
+          label="Toolkit"
+          title={
+            <>
+              The stack behind <span className="text-gradient">the systems.</span>
+            </>
+          }
+        />
       </div>
-      <div className="flex flex-wrap gap-3">
-        {portfolio.skills.map((skill, index) => (
-          <motion.span
-            key={skill}
-            className="rounded-full border border-slate-900/10 bg-white/70 px-4 py-2 text-sm font-medium text-slate-700 shadow-lg shadow-slate-900/5 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:shadow-black/10"
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.025 }}
-            whileHover={{ y: -3, borderColor: "rgba(34,211,238,0.55)" }}
-          >
-            {skill}
-          </motion.span>
+
+      <div className="mb-12 grid gap-3" aria-hidden="true">
+        {rows.map((row, r) => (
+          <div key={r} className="marquee-mask flex overflow-hidden">
+            <div className={r === 0 ? "flex animate-marquee" : "flex animate-marquee-reverse"}>
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex shrink-0 gap-3 pr-3">
+                  {row.map((skill) => (
+                    <span
+                      key={skill}
+                      className="whitespace-nowrap rounded-lg border border-line bg-surface px-4 py-2.5 font-mono text-sm text-ink/80"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="section-shell grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {portfolio.skillGroups.map((group, i) => (
+          <Spotlight key={group.label} className="rounded-2xl border border-line bg-surface p-6">
+            <p className="flex items-center justify-between font-mono text-xs uppercase tracking-wider text-muted">
+              <span>{group.label}</span>
+              <span className="text-accent">{String(i + 1).padStart(2, "0")}</span>
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {group.items.map((skill) => (
+                <li
+                  key={skill}
+                  className="rounded-md border border-line-strong bg-surface-2 px-2.5 py-1.5 text-[14px] font-medium text-ink transition hover:border-accent/60 hover:text-accent"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </Spotlight>
         ))}
       </div>
     </SectionReveal>

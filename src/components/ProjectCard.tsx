@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Code2 } from "lucide-react";
 import { useState } from "react";
 import Gear from "@/components/Gear";
+import Spotlight from "@/components/Spotlight";
 import { cn } from "@/lib/utils";
 
 type Project = {
@@ -43,12 +44,14 @@ export default function ProjectCard({
   const liveLinks = project.links ?? (isLink(project.live) ? [{ label: "Visit site", href: project.live }] : []);
 
   return (
-    <article
+    <Spotlight
+      as="article"
       className={cn(
-        "card card-hover group flex flex-col overflow-hidden rounded-3xl",
+        "card card-hover spotlight group flex flex-col overflow-hidden rounded-3xl",
         featured && "md:col-span-2 lg:grid lg:grid-cols-[1.05fr_1fr]",
       )}
     >
+      {featured ? <span className="spin-ring" aria-hidden="true" /> : null}
       <div
         className={cn(
           "relative isolate flex min-h-[200px] flex-col justify-between overflow-hidden bg-gradient-to-br p-6 sm:p-7",
@@ -144,6 +147,6 @@ export default function ProjectCard({
           </button>
         </div>
       </div>
-    </article>
+    </Spotlight>
   );
 }

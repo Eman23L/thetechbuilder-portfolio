@@ -1,4 +1,5 @@
 import { Boxes, BrainCircuit, Cloud, Code2, Database, LayoutTemplate } from "lucide-react";
+import Spotlight from "@/components/Spotlight";
 import SectionHeading from "@/components/SectionHeading";
 import SectionReveal from "@/components/SectionReveal";
 import { portfolio } from "@/data/portfolio";
@@ -27,7 +28,7 @@ export default function Skills() {
         {portfolio.skillGroups.map((group, i) => {
           const style = groupStyles[i % groupStyles.length];
           return (
-            <div key={group.label} className="card card-hover rounded-3xl p-6">
+            <Spotlight key={group.label} className="card card-hover spotlight rounded-3xl p-6">
               <div className="flex items-center gap-3">
                 <span className={`grid size-10 place-items-center rounded-xl ${style.tile}`}>
                   <style.icon className="size-5" />
@@ -41,7 +42,7 @@ export default function Skills() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Spotlight>
           );
         })}
       </div>

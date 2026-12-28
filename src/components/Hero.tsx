@@ -5,6 +5,7 @@ import { ArrowRight, BriefcaseBusiness, Download, MapPin, Rocket, ShieldCheck, U
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { GearCluster } from "@/components/Gear";
+import NetworkCanvas from "@/components/NetworkCanvas";
 import { portfolio } from "@/data/portfolio";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -20,7 +21,7 @@ function RotatingWord() {
 
   return (
     <span className="relative block h-[1.25em] overflow-hidden">
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence initial={false}>
         <motion.span
           key={words[index]}
           className="text-gradient absolute left-0 top-0 whitespace-nowrap pb-1"
@@ -65,6 +66,7 @@ export default function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-28">
       <div className="dot-bg pointer-events-none absolute inset-0 -z-20" />
+      <NetworkCanvas className="absolute inset-0 -z-10 size-full opacity-70 [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000_40%,transparent_85%)]" />
       <div className="pointer-events-none absolute -left-32 top-10 -z-10 size-[460px] animate-blob rounded-full bg-primary/15 blur-[90px]" />
       <div className="pointer-events-none absolute -right-24 top-40 -z-10 size-[420px] animate-blob rounded-full bg-warm/20 blur-[90px] [animation-delay:-6s]" />
 
@@ -89,7 +91,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.1, ease }}
             className="mt-7 font-display text-[length:clamp(2.6rem,6.6vw,4.6rem)] font-extrabold leading-[1.05] text-ink"
           >
-            Hi, I&apos;m <span className="marker">Emmanuel</span>
+            Hi, I&apos;m Emmanuel
             <span className="mt-1 block text-[0.62em] font-bold leading-tight text-ink/90">
               I build
               <RotatingWord />

@@ -18,6 +18,9 @@ export default function ExperienceTimeline() {
       />
       <ol className="relative grid gap-5 pl-8 sm:pl-12">
         <span className="absolute bottom-6 left-[9px] top-6 w-0.5 rounded-full bg-gradient-to-b from-primary via-warm to-mint opacity-40 sm:left-[13px]" aria-hidden="true" />
+        <span className="absolute bottom-6 left-[8px] top-6 w-1 overflow-hidden rounded-full sm:left-[12px]" aria-hidden="true">
+          <span className="absolute inset-x-0 top-0 h-1/4 animate-beam rounded-full bg-gradient-to-b from-transparent via-primary to-transparent" />
+        </span>
         {portfolio.timeline.map((item, i) => (
           <li key={`${item.title}-${item.organisation}`} className="relative">
             <span

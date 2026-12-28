@@ -28,6 +28,7 @@ export default function Contact() {
   return (
     <SectionReveal id="contact" className="section-shell py-16">
       <div className="relative isolate overflow-hidden rounded-[36px] bg-gradient-to-br from-[#2f6bff] via-[#4a5dff] to-[#7c5cff] px-6 py-16 text-white shadow-[0_30px_60px_-30px_rgba(47,107,255,0.8)] sm:px-12 sm:py-20 lg:px-16">
+        <span className="spin-ring [--primary:#ffffff] [--warm:#ffd2b0]" aria-hidden="true" />
         <GearCluster className="absolute -bottom-10 -right-10 -z-10 w-[300px] opacity-25 mix-blend-soft-light sm:w-[380px]" />
         <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold">
           <span className="size-1.5 rounded-full bg-white" />

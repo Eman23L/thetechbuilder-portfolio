@@ -1,5 +1,6 @@
 import { Code2, FolderKanban, Globe, Hourglass } from "lucide-react";
 import Counter from "@/components/Counter";
+import Spotlight from "@/components/Spotlight";
 import SectionHeading from "@/components/SectionHeading";
 import SectionReveal from "@/components/SectionReveal";
 import { portfolio } from "@/data/portfolio";
@@ -38,7 +39,7 @@ export default function About() {
         {portfolio.stats.map((stat, i) => {
           const style = statStyles[i % statStyles.length];
           return (
-            <div key={stat.label} className="card card-hover rounded-3xl p-6">
+            <Spotlight key={stat.label} className="card card-hover spotlight rounded-3xl p-6">
               <span className={`grid size-11 place-items-center rounded-2xl ${style.tile}`}>
                 <style.icon className="size-5" />
               </span>
@@ -46,7 +47,7 @@ export default function About() {
                 <Counter value={stat.value} suffix={stat.suffix} />
               </dd>
               <dt className="mt-1 text-[15px] text-muted">{stat.label}</dt>
-            </div>
+            </Spotlight>
           );
         })}
       </dl>

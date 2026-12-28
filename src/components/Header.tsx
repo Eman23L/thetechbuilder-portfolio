@@ -11,9 +11,14 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? window.scrollY / max : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -41,7 +46,7 @@ export default function Header() {
       <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
         <div
           className={cn(
-            "mx-auto flex h-16 max-w-[1180px] items-center justify-between rounded-full border px-2.5 transition-all duration-300",
+            "relative mx-auto flex h-16 max-w-[1180px] items-center justify-between rounded-full border px-2.5 transition-all duration-300",
             scrolled
               ? "border-line bg-white/85 shadow-[0_10px_30px_-15px_rgba(27,34,54,0.3)] backdrop-blur-xl"
               : "border-transparent bg-transparent",
@@ -87,6 +92,16 @@ export default function Header() {
               <Menu className="size-5" />
             </button>
           </div>
+          <span
+            className="pointer-events-none absolute inset-x-6 bottom-0 h-[2px] overflow-hidden rounded-full"
+            style={{ opacity: scrolled ? 1 : 0 }}
+            aria-hidden="true"
+          >
+            <span
+              className="block h-full rounded-full bg-gradient-to-r from-primary via-violet to-warm"
+              style={{ width: `${progress * 100}%` }}
+            />
+          </span>
         </div>
       </header>
       <MobileMenu open={open} onClose={() => setOpen(false)} />

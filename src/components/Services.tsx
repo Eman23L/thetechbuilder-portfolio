@@ -1,4 +1,5 @@
 import { Bot, ChartNoAxesCombined, Cloud, LayoutDashboard, Sparkles, Workflow } from "lucide-react";
+import Spotlight from "@/components/Spotlight";
 import SectionHeading from "@/components/SectionHeading";
 import SectionReveal from "@/components/SectionReveal";
 import { portfolio } from "@/data/portfolio";
@@ -38,7 +39,7 @@ export default function Services() {
         {portfolio.focusAreas.map((area, i) => {
           const Icon = icons[area.icon as keyof typeof icons] ?? Sparkles;
           return (
-            <article key={area.title} className="card card-hover group rounded-3xl p-7">
+            <Spotlight as="article" key={area.title} className="card card-hover spotlight group rounded-3xl p-7">
               <span
                 className={`grid size-14 place-items-center rounded-2xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 ${tiles[i % tiles.length]}`}
               >
@@ -46,7 +47,7 @@ export default function Services() {
               </span>
               <h3 className="mt-6 font-display text-xl font-bold text-ink">{area.title}</h3>
               <p className="mt-2.5 text-[15.5px] leading-relaxed text-muted">{area.description}</p>
-            </article>
+            </Spotlight>
           );
         })}
       </div>

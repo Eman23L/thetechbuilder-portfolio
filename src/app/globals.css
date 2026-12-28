@@ -49,8 +49,21 @@
   --animate-gear-slow: spin-reverse 36s linear infinite;
   --animate-float: float 7s ease-in-out infinite;
   --animate-blob: blob 18s ease-in-out infinite;
+  --animate-beam: beam 5s ease-in-out infinite;
 }
 
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes border-spin {
+  to { --angle: 360deg; }
+}
+@keyframes beam {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(400%); }
+}
 @keyframes spin-reverse {
   to { transform: rotate(-360deg); }
 }
@@ -131,6 +144,58 @@ body {
   transform: translateY(-4px);
   border-color: var(--line-strong);
   box-shadow: 0 2px 4px rgba(27, 34, 54, 0.04), 0 24px 48px -20px rgba(27, 34, 54, 0.25);
+}
+
+/* Soft glow that follows the pointer (set --mx/--my with <Spotlight>) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  --mx: 50%;
+  --my: 50%;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(47, 107, 255, 0.07), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(320px circle at var(--mx) var(--my), rgba(47, 107, 255, 0.55), rgba(255, 138, 61, 0.25) 30%, transparent 50%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.spotlight:hover::before,
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Rotating colour border: add <span class="spin-ring" /> inside a relative, rounded parent */
+.spin-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--angle), transparent 0 55%, var(--primary) 70%, var(--warm) 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: border-spin 6s linear infinite;
+  pointer-events: none;
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,22 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, JetBrains_Mono, Sora } from "next/font/google";
+import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const display = Sora({
+const display = Plus_Jakarta_Sans({
   variable: "--font-display-face",
   subsets: ["latin"],
   display: "swap",
 });
 
-const body = Instrument_Sans({
+const body = DM_Sans({
   variable: "--font-body",
-  subsets: ["latin"],
-  axes: ["wdth"],
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono-face",
   subsets: ["latin"],
   display: "swap",
 });
@@ -40,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070a",
+  themeColor: "#fbf8f3",
 };
 
 export default function RootLayout({
@@ -51,9 +44,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="grain min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }

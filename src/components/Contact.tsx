@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
 import { useState } from "react";
-import NetworkCanvas from "@/components/NetworkCanvas";
+import { GearCluster } from "@/components/Gear";
 import SectionReveal from "@/components/SectionReveal";
 import { portfolio } from "@/data/portfolio";
 
@@ -27,55 +27,50 @@ export default function Contact() {
 
   return (
     <SectionReveal id="contact" className="section-shell py-16">
-      <div className="relative isolate overflow-hidden rounded-3xl border border-line bg-surface px-6 py-16 sm:px-12 sm:py-20 lg:px-16">
-        <span className="spin-ring" aria-hidden="true" />
-        <NetworkCanvas className="absolute inset-0 -z-10 size-full opacity-40" />
-        <div className="pointer-events-none absolute -bottom-40 -right-20 -z-10 size-[420px] rounded-full bg-accent/15 blur-[100px]" />
-        <div className="pointer-events-none absolute -left-20 -top-40 -z-10 size-[420px] rounded-full bg-accent-2/20 blur-[100px]" />
-
-        <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-muted">
-          <span className="text-accent">06</span>
-          <span className="h-px w-10 bg-gradient-to-r from-accent to-transparent" />
-          Contact
+      <div className="relative isolate overflow-hidden rounded-[36px] bg-gradient-to-br from-[#2f6bff] via-[#4a5dff] to-[#7c5cff] px-6 py-16 text-white shadow-[0_30px_60px_-30px_rgba(47,107,255,0.8)] sm:px-12 sm:py-20 lg:px-16">
+        <GearCluster className="absolute -bottom-10 -right-10 -z-10 w-[300px] opacity-25 mix-blend-soft-light sm:w-[380px]" />
+        <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold">
+          <span className="size-1.5 rounded-full bg-white" />
+          Get in touch
         </p>
-        <h2 className="mt-6 max-w-3xl font-display text-[length:clamp(2.5rem,6.5vw,5rem)] font-bold leading-[1] text-ink">
-          Let&apos;s build something <span className="text-gradient">useful.</span>
+        <h2 className="mt-6 max-w-3xl font-display text-[length:clamp(2.3rem,5.5vw,4rem)] font-extrabold leading-[1.08]">
+          Have an idea? Let&apos;s build it together.
         </h2>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-          Got a manual process, a messy dataset or a product idea? Tell me about it and I&apos;ll come back with how
-          I&apos;d build it.
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
+          Whether it&apos;s a website, an app or a process that eats up your week, tell me about it and I&apos;ll show you
+          how I&apos;d make it simpler.
         </p>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={`mailto:${portfolio.email}`}
-            className="group inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-accent px-7 text-base font-semibold text-on-accent shadow-[0_0_40px_-10px_rgba(196,255,58,0.9)] transition hover:brightness-110 active:scale-[0.98]"
+            className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-white px-7 text-base font-semibold text-primary transition hover:-translate-y-0.5 active:scale-[0.98]"
           >
-            Start a conversation
+            Email me
             <ArrowUpRight className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
           <button
             type="button"
             onClick={copyEmail}
-            className="inline-flex h-14 items-center justify-center gap-2 rounded-xl border border-line-strong bg-bg/50 px-6 font-mono text-sm text-ink backdrop-blur transition hover:border-accent/60"
+            className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/40 px-6 text-[15px] font-medium transition hover:bg-white/10"
             aria-live="polite"
           >
-            {copied ? <Check className="size-4 text-accent" /> : <Copy className="size-4 text-muted" />}
-            {copied ? "Copied to clipboard" : portfolio.email}
+            {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+            {copied ? "Copied!" : portfolio.email}
           </button>
         </div>
 
-        <div className="mt-14 flex flex-wrap gap-3 border-t border-line pt-8">
+        <div className="mt-12 flex flex-wrap gap-3 border-t border-white/20 pt-8">
           {links.map((link) => (
             <a
               key={link.label}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-lg border border-line bg-bg/40 px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-accent/60 hover:text-accent"
+              className="group inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-semibold transition hover:bg-white/20"
             >
               {link.label}
-              <link.icon className="size-4 text-muted transition group-hover:text-accent" />
+              <link.icon className="size-4" />
             </a>
           ))}
         </div>

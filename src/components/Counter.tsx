@@ -30,7 +30,7 @@ export default function Counter({ value, suffix = "" }: { value: number; suffix?
   return (
     <span ref={ref} className="tabular-nums">
       {display}
-      <span className="text-accent">{suffix}</span>
+      <span className="text-warm">{suffix}</span>
     </span>
   );
 }

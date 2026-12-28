@@ -1,23 +1,27 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens: dark "control room" palette.
-   Near-black base, cool slate text, electric lime signal colour,
-   with blue and violet used only in glows and gradients.
+   Design tokens: warm, light and inviting.
+   Cream background, deep navy text, a friendly blue as the main
+   colour and a warm orange as the second. Soft tints for cards.
 ------------------------------------------------------------------- */
 :root {
-  --bg: #05070a;
-  --surface: #0a0e13;
-  --surface-2: #10161e;
-  --ink: #e9eef5;
-  --muted: #8a96a8;
-  --line: rgba(148, 163, 184, 0.13);
-  --line-strong: rgba(148, 163, 184, 0.26);
-  --accent: #c4ff3a;
-  --accent-2: #4c8dff;
-  --accent-3: #9b6bff;
-  --on-accent: #05070a;
-  color-scheme: dark;
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --surface-2: #f4f0e8;
+  --ink: #1b2236;
+  --muted: #5d6679;
+  --line: rgba(27, 34, 54, 0.1);
+  --line-strong: rgba(27, 34, 54, 0.18);
+  --primary: #2f6bff;
+  --primary-soft: #e8efff;
+  --warm: #ff8a3d;
+  --warm-soft: #fff0e4;
+  --mint: #16a37a;
+  --mint-soft: #e3f6ee;
+  --violet: #7c5cff;
+  --violet-soft: #efebff;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -28,53 +32,36 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
-  --color-accent-3: var(--accent-3);
-  --color-on-accent: var(--on-accent);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-warm: var(--warm);
+  --color-warm-soft: var(--warm-soft);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
 
   --font-sans: var(--font-body);
   --font-display: var(--font-display-face);
-  --font-mono: var(--font-mono-face);
 
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-marquee-reverse: marquee 46s linear infinite reverse;
-  --animate-scan: scan 4.5s ease-in-out infinite;
-  --animate-beam: beam 3.2s linear infinite;
-  --animate-border-spin: border-spin 6s linear infinite;
-  --animate-blink: blink 1.05s step-end infinite;
+  --animate-gear: spin 24s linear infinite;
+  --animate-gear-reverse: spin-reverse 14.4s linear infinite;
+  --animate-gear-slow: spin-reverse 36s linear infinite;
   --animate-float: float 7s ease-in-out infinite;
+  --animate-blob: blob 18s ease-in-out infinite;
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@keyframes scan {
-  0%, 100% { transform: translateY(-10%); opacity: 0; }
-  10% { opacity: 1; }
-  50% { transform: translateY(1000%); opacity: 1; }
-  60% { opacity: 0; }
-}
-@keyframes beam {
-  from { transform: translateY(-100%); }
-  to { transform: translateY(400%); }
-}
-@keyframes border-spin {
-  to { --angle: 360deg; }
-}
-@keyframes blink {
-  50% { opacity: 0; }
+@keyframes spin-reverse {
+  to { transform: rotate(-360deg); }
 }
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
-
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.06); }
+  66% { transform: translate(-20px, 20px) scale(0.96); }
 }
 
 * { box-sizing: border-box; }
@@ -95,120 +82,55 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--primary);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 .section-shell {
-  width: min(1200px, calc(100% - 40px));
+  width: min(1180px, calc(100% - 40px));
   margin-inline: auto;
 }
 
 .font-display {
   font-family: var(--font-display-face), var(--font-body), sans-serif;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 
-/* Gradient headline accent */
+/* Friendly highlight under a word */
+.marker {
+  background-image: linear-gradient(transparent 62%, rgba(255, 138, 61, 0.35) 62%, rgba(255, 138, 61, 0.35) 92%, transparent 92%);
+}
+
 .text-gradient {
-  background: linear-gradient(100deg, var(--accent) 0%, #7dffb0 40%, var(--accent-2) 100%);
+  background: linear-gradient(100deg, var(--primary) 10%, var(--violet) 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Engineering grid, faded at the edges */
-.tech-grid {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 25%, transparent 75%);
+/* Soft dotted texture */
+.dot-bg {
+  background-image: radial-gradient(rgba(27, 34, 54, 0.09) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
 }
 
-/* Soft noise for depth */
-.grain::after {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(27, 34, 54, 0.04), 0 8px 24px -12px rgba(27, 34, 54, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
-
-/* Card with a mouse-following spotlight and lit border */
-.spotlight {
-  position: relative;
-  isolation: isolate;
-  --mx: 50%;
-  --my: 50%;
-}
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(196, 255, 58, 0.07), transparent 40%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-.spotlight::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(196, 255, 58, 0.55), transparent 45%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-.spotlight:hover::before,
-.spotlight:hover::after {
-  opacity: 1;
-}
-
-/* Rotating conic border: add <span class="spin-ring" /> inside a relative, rounded parent */
-.spin-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(from var(--angle), transparent 0 60%, var(--accent) 75%, var(--accent-2) 88%, transparent 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: border-spin 6s linear infinite;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.marquee-mask {
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-
-/* Corner brackets for "HUD" frames */
-.hud {
-  position: relative;
-}
-.hud > .hud-corner {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border-color: var(--accent);
-  pointer-events: none;
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: 0 2px 4px rgba(27, 34, 54, 0.04), 0 24px 48px -20px rgba(27, 34, 54, 0.25);
 }
 
 @media (prefers-reduced-motion: reduce) {

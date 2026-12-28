@@ -1,7 +1,6 @@
 import { Bot, ChartNoAxesCombined, Cloud, LayoutDashboard, Sparkles, Workflow } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import SectionReveal from "@/components/SectionReveal";
-import Spotlight from "@/components/Spotlight";
 import { portfolio } from "@/data/portfolio";
 
 const icons = {
@@ -13,38 +12,41 @@ const icons = {
   sparkles: Sparkles,
 };
 
+const tiles = [
+  "bg-primary-soft text-primary",
+  "bg-warm-soft text-warm",
+  "bg-mint-soft text-mint",
+  "bg-violet-soft text-violet",
+  "bg-warm-soft text-warm",
+  "bg-primary-soft text-primary",
+];
+
 export default function Services() {
   return (
-    <SectionReveal id="services" className="section-shell py-16 sm:py-20">
+    <SectionReveal id="services" className="section-shell py-14 sm:py-20">
       <SectionHeading
-        index="02"
         label="What I do"
         title={
           <>
-            Where engineering <span className="text-gradient">meets operations.</span>
+            Where engineering <span className="text-gradient">meets real work.</span>
           </>
         }
-        intro="Six areas I work across, from the interface people click on to the automation and data running behind it."
+        intro="From the screens people click on to the automation and data running quietly behind them."
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {portfolio.focusAreas.map((area, i) => {
           const Icon = icons[area.icon as keyof typeof icons] ?? Sparkles;
           return (
-            <Spotlight
-              key={area.title}
-              as="article"
-              className="group flex flex-col rounded-2xl border border-line bg-surface p-7 transition-transform duration-300 hover:-translate-y-1"
-            >
-              <div className="flex items-start justify-between">
-                <span className="relative grid size-12 place-items-center rounded-xl border border-line-strong bg-surface-2 text-accent transition group-hover:border-accent/60 group-hover:shadow-[0_0_30px_-6px_rgba(196,255,58,0.6)]">
-                  <Icon className="size-5" />
-                </span>
-                <span className="font-mono text-xs text-muted">/0{i + 1}</span>
-              </div>
-              <h3 className="mt-8 font-display text-xl font-semibold text-ink">{area.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">{area.description}</p>
-            </Spotlight>
+            <article key={area.title} className="card card-hover group rounded-3xl p-7">
+              <span
+                className={`grid size-14 place-items-center rounded-2xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 ${tiles[i % tiles.length]}`}
+              >
+                <Icon className="size-6" />
+              </span>
+              <h3 className="mt-6 font-display text-xl font-bold text-ink">{area.title}</h3>
+              <p className="mt-2.5 text-[15.5px] leading-relaxed text-muted">{area.description}</p>
+            </article>
           );
         })}
       </div>

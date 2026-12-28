@@ -30,45 +30,43 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-bg/95 px-5 pb-8 pt-5 backdrop-blur-2xl md:hidden"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-bg px-5 pb-8 pt-5 md:hidden"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.25 }}
         >
-          <div className="tech-grid pointer-events-none absolute inset-0 -z-10" />
           <div className="flex items-center justify-between">
-            <span className="font-mono text-sm text-accent">tb_ / menu</span>
+            <span className="font-display text-lg font-bold text-ink">{portfolio.brand}</span>
             <button
               type="button"
               aria-label="Close menu"
-              className="grid size-10 place-items-center rounded-xl border border-line-strong text-ink"
+              className="grid size-11 place-items-center rounded-full border border-line-strong bg-white text-ink"
               onClick={onClose}
             >
-              <X className="size-[18px]" />
+              <X className="size-5" />
             </button>
           </div>
-          <nav className="mt-12 flex flex-col" aria-label="Mobile">
+          <nav className="mt-10 flex flex-col gap-2" aria-label="Mobile">
             {navItems.map((item, index) => (
               <motion.a
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 + index * 0.05 }}
-                className="flex items-baseline gap-4 border-b border-line py-4 font-display text-4xl font-semibold text-ink"
+                className="card rounded-2xl px-5 py-4 font-display text-2xl font-bold text-ink"
               >
-                <span className="font-mono text-xs font-normal text-accent">0{index + 1}</span>
                 {item.label}
               </motion.a>
             ))}
           </nav>
           <a
             href={`mailto:${portfolio.email}`}
-            className="mt-auto inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-accent text-lg font-semibold text-on-accent"
+            className="mt-auto inline-flex h-14 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-white"
           >
-            Hire me <ArrowUpRight className="size-5" />
+            Let&apos;s talk <ArrowUpRight className="size-5" />
           </a>
         </motion.div>
       ) : null}

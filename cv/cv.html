@@ -17,9 +17,9 @@
     --ink: #0f1720;
     --muted: #4b5563;
     --line: #dfe3e8;
-    --accent: #3d7a00;
-    --accent-bg: #f1f8e6;
-    --band: #0b0f14;
+    --accent: #2f6bff;
+    --accent-bg: #e8efff;
+    --band: linear-gradient(120deg, #2f6bff, #6a5cff);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #fff; }
@@ -34,25 +34,25 @@
   .page { width: 210mm; }
   header {
     background: var(--band);
-    color: #e9eef5;
+    color: #fff;
     padding: 11mm 15mm 8mm;
     position: relative;
   }
   header::after {
     content: "";
     position: absolute; left: 0; right: 0; bottom: 0; height: 2.2pt;
-    background: linear-gradient(90deg, #c4ff3a, #4c8dff 70%, #9b6bff);
+    background: #ff8a3d;
   }
   h1 { font-size: 25pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
-  h1 span { color: #c4ff3a; }
-  .role { margin-top: 2.5mm; font-size: 11.5pt; font-weight: 600; color: #cfd8e3; }
-  .contact { margin-top: 3.5mm; display: flex; flex-wrap: wrap; gap: 1.2mm 5mm; font-size: 8.8pt; color: #b7c2d0; }
-  .contact a { color: #e9eef5; text-decoration: none; }
+  h1 span { color: #ffd2b0; }
+  .role { margin-top: 2.5mm; font-size: 11.5pt; font-weight: 600; color: rgba(255,255,255,0.92); }
+  .contact { margin-top: 3.5mm; display: flex; flex-wrap: wrap; gap: 1.2mm 5mm; font-size: 8.8pt; color: rgba(255,255,255,0.85); }
+  .contact a { color: #fff; text-decoration: none; }
   .badges { margin-top: 3.5mm; display: flex; flex-wrap: wrap; gap: 2mm; }
   .badge {
     font-size: 7.8pt; font-weight: 600; letter-spacing: 0.02em;
     padding: 0.8mm 2.4mm; border-radius: 1.4mm;
-    border: 0.6pt solid rgba(196,255,58,0.5); color: #c4ff3a;
+    background: rgba(255,255,255,0.16); color: #fff;
   }
   main { padding: 6mm 15mm 0; }
   section { margin-top: 5mm; }
